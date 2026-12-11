@@ -3,20 +3,18 @@
 namespace Pbo\Marketplace;
 
 require_once('./PropertyConstant.php');
+require_once('./payment.php');
 
 use Pbo\Marketplace\Produk;
+use pbo\Marketplace\payment;
 
 class Jasa  {
 
     use Produk;
 
-    public function payment ($tipe) {
+    public function payment (payment $payment) {
 
-        return match($tipe) {
-        "virtual" => 'Virtual Account',
-        "qris" => 'QRIS',
-        default => 'hanya bisa pembayaran va dan qris'
-        };
+        return $payment->pay();
 
     }
 }
